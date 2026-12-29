@@ -12,7 +12,10 @@ is detected automatically at start. Only Menu is seperated by generation..
 
 
 
+
+
 ## Supported instruments
+
 
 Pick the disk folder by **firmware version** (read it on the scope, e.g. via
 `*IDN?` or the Status / Version menu).
