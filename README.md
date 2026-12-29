@@ -16,12 +16,14 @@ Pick the disk folder by **firmware version** (read it on the scope, e.g. via
 
 | Folder   | Firmware                                   | CPU       | Status on hardware |
 |----------|--------------------------------------------|-----------|--------------------|
-| `DISK38` | 3.8.x (e.g. TDS544A)                        | 68020     | ✅ confirmed       |
-| `DISK41` | 4.1e                                         | 68020     | ⚠️ untested (emulator only) |
-| `DISK51` | 5.1.1e                                        | 68EC040   | ⚠️ untested (emulator only) |
-| `DISK52` | 5.2e and newer (5.2e, 5.3e, 6.6e, 7.4e, 8.0e) | 68EC040   | ✅ confirmed       |
+| `DISK38` | 1.x (e.g. TDS744/TDS744A)       | 68020     | ✅ confirmed  (TDS744)    |
+| `DISK38` | 3.8.x (e.g. TDS544A/TDS540A/TDS524A)       | 68020     | ✅ confirmed  (TDS544A)    |
+| `DISK41` | 4.x e  (e.g TDS540B, TDS744A)                | 68020     | ⚠️ untested (emulator only) |
+| `DISK51` | 5.1.1e (e.g TDS540C, TDS784C)                | 68EC040   | ⚠️ untested (emulator only) |
+| `DISK52` | 5.2e and newer (TDS540D, TDS784D, TDS654C(fw5.1e)) | 68EC040   | ✅ confirmed (TDS784D, TDS654C       |
 
-**Confirmed on real hardware:** TDS544A (3.8.x), TDS540C (5.2e),
+
+**Confirmed on real hardware:** TDS544A (3.4e & 3.8.4e ), TDS540C (5.2e), TDS744 (1.0e)
 TDS784D (6.6e), TDS654C (5.1e, UART so far).
 
 ---
@@ -70,9 +72,6 @@ client differs per firmware.
 - For decoding, these are **third choice**: decoding is slower and the signal is
   occasionally not recognized. Use **single trigger** (one finished acquisition)
   for best results.
-- **Do not** copy `STARTUP.BAT` onto a floppy for a TDS600 / TDS654C. Start
-  D2MENU manually from the Application menu instead — an autostart can disturb
-  the calibration constants (SPC).
 
 ---
 
@@ -87,27 +86,11 @@ and measurement data are never affected.
 
 ---
 
-## How it works
-
-Rather than writing a new GPIB parser client, D2MENU reuses Tektronix's own
-`NIGPIB.O` and adapts it per firmware generation, minimally invasively:
-
-- **5.2e and newer:** the stock `NIGPIB.O` is used unchanged; the application
-  layer (`D2MENU.APP`) already provides the parser and event queues it expects.
-- **Older firmware (3.8.x / 4.1e / 5.1.1e):** those symbols don't exist, so a
-  small stub object (`NIGSTBxx.O`) supplies the handful of missing symbols, and
-  a patched parser client (`NIGPIB38.O` / `NIGPIB41.O`) carries the parser-struct
-  field offsets that match that firmware.
-
-The menu reads key events through the mechanism available on each generation
-(event queues on 6.x+, `*ESR?;:ALLEV?` polling on 5.x and older). Model
-detection and acquisition-memory access are handled automatically.
-
 ---
 
 ## Status
 
-- ✅ Working on hardware: TDS544A, TDS540C, TDS784D, TDS654C (UART)
+- ✅ Working on hardware: TDS544A, TDS540C, TDS784D, TDS654C, TDS744
 - ⚠️ Not yet verified on hardware: 4.1e (`DISK41`) and 5.1.1e (`DISK51`)
 - The decoders' on-screen text is in English.
 
