@@ -73,7 +73,7 @@ client differs per firmware.
 
 ---
 
-## TDS600 / TDS654C — please note
+## TDS600-series — please note
 
 - For decoding, these are **third choice**: decoding is slower and the signal is
   occasionally not recognized. Use **single trigger** (one finished acquisition)
