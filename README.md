@@ -4,10 +4,13 @@ On-instrument serial-protocol decoding for classic Tektronix TDS500 / TDS600 /
 TDS700 digital oscilloscopes. D2MENU adds a menu on the bezel (screen) keys and
 decodes **UART, I²C, SPI, CAN and SSI** directly on the scope — no PC required.
 
-One unified decoder set runs across three firmware generations; the instrument
-is detected automatically at start.
+One unified decoder set runs across four firmware generations; the instrument
+is detected automatically at start. Only Menu is seperated by generation..
 
 ---
+
+
+
 
 ## Supported instruments
 
