@@ -1,6 +1,7 @@
 # D2MENU — Serial Decoder Menu for Tektronix TDS Oscilloscopes
 <img width="716" height="588" alt="744_i2c" src="https://github.com/user-attachments/assets/1938e17d-9006-4cd0-984c-5d5b413fd3be" />
 
+<img width="640" height="480" alt="d2ichex" src="https://github.com/user-attachments/assets/111e1e59-43c7-4ad7-8b57-d43b907761c9" />
 
 On-instrument serial-protocol decoding for classic Tektronix TDS500 / TDS600 /
 TDS700 digital oscilloscopes. D2MENU adds a menu on the bezel (screen) keys and
