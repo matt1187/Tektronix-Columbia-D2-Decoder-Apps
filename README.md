@@ -52,10 +52,10 @@ TDS784D (6.6e), TDS654C (5.1e, UART so far).
 ## Repository layout
 
 ```
-DISK38/   firmware 3.8.x   — NIGSTB38.O + NIGPIB38.O + decoders + D2MENU.O + STARTUP.BAT
-DISK41/   firmware 4.1e    — NIGSTB38.O + NIGPIB41.O + decoders + D2MENU.O + STARTUP.BAT
-DISK51/   firmware 5.1.1e  — NIGSTB51.O + NIGPIB41.O + decoders + D2MENU.O + STARTUP.BAT
-DISK52/   firmware 5.2e+   — NIGPIB.O (stock) + decoders + D2MENU.O + D2MENU.APP + STARTUP.BAT
+DISK38/   firmware 3.8.x   — NIGPIB.O 3.8 + decoders + D2MENU.O + STARTUP.BAT
+DISK41/   firmware 4.1e    — NIGPIB.O 4.1 + decoders + D2MENU.O + STARTUP.BAT
+DISK51/   firmware 5.1.1e  — NIGPIB.O 4.1 + decoders + D2MENU.O + STARTUP.BAT
+DISK52/   firmware 5.2e+   — NIGPIB.O  + decoders + D2MENU.O + D2MENU.APP + STARTUP.BAT
 ```
 
 Decoder objects (`D2UART.O`, `D2I2C.O`, `D2SPI.O`, `D2CAN.O`, `D2SSI.O`) and the
